@@ -9,3 +9,9 @@ build/
 
 # PKI material — private keys must never be committed
 samples-server/compose/.pki/
+aks_deployment/.pki/
+src/automation/certs/
+
+# AKS deployment secrets (env files with real credentials)
+aks_deployment/server-env
+aks_deployment/ui-env

@@ -1,0 +1,47 @@
+# ──────────────────────────────────────────────────────────────────
+# Overlay สำหรับ Docker Desktop Kubernetes (local) — ทับ temporal-values.mtls.yaml
+#
+# ใช้คู่กัน (ไฟล์หลังทับไฟล์หน้า):
+#   helm upgrade --install temporal temporal/temporal -n temporal \
+#     --version 1.7.0 \
+#     -f temporal-values.yaml \
+#     -f temporal-values.mtls.yaml \
+#     -f temporal-values.local-mtls.yaml \
+#     --timeout 15m
+#
+# สิ่งที่ทับ:
+#   1) image → local build (ไม่ต้องพึ่ง ACR)
+#   2) callback/CORS → localhost:8080 (port-forward)
+#   3) resource ลดลงให้เหมาะกับ Docker Desktop (single node, RAM จำกัด)
+# ──────────────────────────────────────────────────────────────────
+
+server:
+  image:
+    repository: localhost:5050/temporal-authz-local
+    tag: v1
+    pullPolicy: IfNotPresent
+
+  resources:
+    requests:
+      cpu: "50m"
+      memory: "128Mi"
+    limits:
+      cpu: "300m"
+      memory: "384Mi"
+
+web:
+  additionalEnv:
+    - name: TEMPORAL_AUTH_ENABLED
+      value: "true"
+    - name: TEMPORAL_AUTH_TYPE
+      value: oidc
+    - name: TEMPORAL_AUTH_LABEL
+      value: "Azure AD"
+    - name: TEMPORAL_AUTH_CALLBACK_URL
+      value: "http://localhost:8080/auth/sso/callback"
+    - name: TEMPORAL_AUTH_SCOPES
+      value: "openid,profile,email"
+    - name: TEMPORAL_AUTH_USE_ID_TOKEN_AS_BEARER
+      value: "true"
+    - name: TEMPORAL_CORS_ORIGINS
+      value: "http://localhost:8080"
