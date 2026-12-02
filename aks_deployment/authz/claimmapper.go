@@ -17,6 +17,7 @@ type AzureClaimMapper struct {
 	keyProvider          authorization.TokenKeyProvider
 	permissionsClaimName string
 	logger               log.Logger
+	userInfoCache        *UserInfoCache
 }
 
 var (
@@ -26,7 +27,7 @@ var (
 
 // NewAzureClaimMapper builds a mapper whose keys come from the JWKS endpoints
 // configured under global.authorization.
-func NewAzureClaimMapper(cfg *config.Config, logger log.Logger) *AzureClaimMapper {
+func NewAzureClaimMapper(cfg *config.Config, logger log.Logger, uic *UserInfoCache) *AzureClaimMapper {
 	claimName := cfg.Global.Authorization.PermissionsClaimName
 	if claimName == "" {
 		claimName = "roles"
@@ -35,6 +36,7 @@ func NewAzureClaimMapper(cfg *config.Config, logger log.Logger) *AzureClaimMappe
 		keyProvider:          authorization.NewDefaultTokenKeyProvider(&cfg.Global.Authorization, logger),
 		permissionsClaimName: claimName,
 		logger:               logger,
+		userInfoCache:        uic,
 	}
 }
 
@@ -74,8 +76,10 @@ func (m *AzureClaimMapper) GetClaims(authInfo *authorization.AuthInfo) (*authori
 		claims.Subject = s
 	}
 
+	var roleStrings []string
 	entries, ok := jwtClaims[m.permissionsClaimName].([]any)
 	if !ok {
+		m.storeUserInfo(claims.Subject, jwtClaims, nil)
 		return claims, nil
 	}
 	for _, entry := range entries {
@@ -84,6 +88,7 @@ func (m *AzureClaimMapper) GetClaims(authInfo *authorization.AuthInfo) (*authori
 			m.logger.Warn("skipping non-string permission entry", tag.NewStringTag("subject", claims.Subject))
 			continue
 		}
+		roleStrings = append(roleStrings, s)
 		namespace, role, ok := ParsePermission(s)
 		if !ok {
 			m.logger.Warn("skipping unparseable permission entry",
@@ -99,5 +104,20 @@ func (m *AzureClaimMapper) GetClaims(authInfo *authorization.AuthInfo) (*authori
 		}
 		claims.Namespaces[namespace] |= role
 	}
+	m.storeUserInfo(claims.Subject, jwtClaims, roleStrings)
 	return claims, nil
+}
+
+func (m *AzureClaimMapper) storeUserInfo(subject string, jwtClaims map[string]any, roles []string) {
+	if m.userInfoCache == nil {
+		return
+	}
+	info := UserInfo{Email: subject, Roles: roles}
+	if s, ok := jwtClaims["name"].(string); ok {
+		info.Name = s
+	}
+	if s, ok := jwtClaims["oid"].(string); ok {
+		info.OID = s
+	}
+	m.userInfoCache.Store(subject, info)
 }

@@ -18,6 +18,7 @@ func newTestMapper(t *testing.T) (*AzureClaimMapper, func(jwt.MapClaims) string)
 		keyProvider:          provider,
 		permissionsClaimName: "roles",
 		logger:               log.NewNoopLogger(),
+		userInfoCache:        &UserInfoCache{},
 	}
 	sign := func(c jwt.MapClaims) string {
 		if _, ok := c["exp"]; !ok {
@@ -155,4 +156,35 @@ func TestAzureClaimMapperAudience(t *testing.T) {
 
 func TestAzureClaimMapperAuthInfoRequired(t *testing.T) {
 	require.False(t, (&AzureClaimMapper{}).AuthInfoRequired())
+}
+
+func TestAzureClaimMapperStoresUserInfo(t *testing.T) {
+	m, sign := newTestMapper(t)
+	tok := sign(jwt.MapClaims{
+		"preferred_username": "alice@example.com",
+		"name":              "Alice A.",
+		"oid":               "oid-123",
+		"roles":             []any{"dev:writer", "uat:reader"},
+	})
+	_, err := m.GetClaims(&authorization.AuthInfo{AuthToken: tok})
+	require.NoError(t, err)
+
+	info, ok := m.userInfoCache.Load("alice@example.com")
+	require.True(t, ok)
+	require.Equal(t, "alice@example.com", info.Email)
+	require.Equal(t, "Alice A.", info.Name)
+	require.Equal(t, "oid-123", info.OID)
+	require.Equal(t, []string{"dev:writer", "uat:reader"}, info.Roles)
+}
+
+func TestAzureClaimMapperStoresUserInfoNoRoles(t *testing.T) {
+	m, sign := newTestMapper(t)
+	tok := sign(jwt.MapClaims{"sub": "sub-1", "name": "Bob"})
+	_, err := m.GetClaims(&authorization.AuthInfo{AuthToken: tok})
+	require.NoError(t, err)
+
+	info, ok := m.userInfoCache.Load("sub-1")
+	require.True(t, ok)
+	require.Equal(t, "Bob", info.Name)
+	require.Nil(t, info.Roles)
 }

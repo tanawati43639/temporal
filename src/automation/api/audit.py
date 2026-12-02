@@ -1,0 +1,98 @@
+"""Audit access log endpoint — lets teams like IAM query who used Temporal.
+
+Reads from the ``audit_access_log`` table that the Go authorizer writes to.
+"""
+
+from __future__ import annotations
+
+import os
+from datetime import datetime, timedelta, timezone
+from typing import Annotated
+
+import psycopg
+from fastapi import APIRouter, Depends, Header, HTTPException, Query
+from psycopg.rows import dict_row
+
+router = APIRouter(prefix="/api/audit", tags=["audit"])
+
+_AUDIT_API_KEY = os.environ.get("AUDIT_API_KEY", "")
+_MAX_RANGE_DAYS = 30
+_DEFAULT_LIMIT = 100
+_MAX_LIMIT = 1000
+
+
+def _dsn() -> str:
+    host = os.environ.get("POSTGRES_HOST", os.environ.get("POSTGRES_SEEDS", "localhost"))
+    port = os.environ.get("POSTGRES_PORT", os.environ.get("DB_PORT", "5432"))
+    user = os.environ.get("POSTGRES_USER", "postgres")
+    password = os.environ.get("POSTGRES_PWD", "")
+    dbname = os.environ.get("POSTGRES_DBNAME", os.environ.get("DBNAME", "temporal"))
+    sslmode = os.environ.get("POSTGRES_SSL_MODE", "disable")
+    return f"host={host} port={port} user={user} password={password} dbname={dbname} sslmode={sslmode}"
+
+
+_pool: psycopg.ConnectionPool | None = None
+
+
+def get_pool() -> psycopg.ConnectionPool:
+    global _pool
+    if _pool is None:
+        _pool = psycopg.ConnectionPool(_dsn(), min_size=1, max_size=5, open=True)
+    return _pool
+
+
+def _require_api_key(x_api_key: Annotated[str, Header()] = "") -> None:
+    if not _AUDIT_API_KEY:
+        return
+    if x_api_key != _AUDIT_API_KEY:
+        raise HTTPException(status_code=401, detail="Invalid or missing API key")
+
+
+@router.get("/access-log", dependencies=[Depends(_require_api_key)])
+async def list_access_log(
+    email: str | None = Query(default=None),
+    namespace: str | None = Query(default=None),
+    allowed: bool | None = Query(default=None),
+    date_from: datetime | None = Query(default=None, alias="from"),
+    date_to: datetime | None = Query(default=None, alias="to"),
+    limit: int = Query(default=_DEFAULT_LIMIT, ge=1, le=_MAX_LIMIT),
+):
+    """Query the audit access log with optional filters."""
+    now = datetime.now(timezone.utc)
+    if date_from is None:
+        date_from = now - timedelta(days=7)
+    if date_to is None:
+        date_to = now
+    if (date_to - date_from).days > _MAX_RANGE_DAYS:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Date range must not exceed {_MAX_RANGE_DAYS} days",
+        )
+
+    conditions = ["ts >= %(date_from)s", "ts <= %(date_to)s"]
+    params: dict = {"date_from": date_from, "date_to": date_to, "limit": limit}
+
+    if email is not None:
+        conditions.append("email = %(email)s")
+        params["email"] = email
+    if namespace is not None:
+        conditions.append("namespace = %(namespace)s")
+        params["namespace"] = namespace
+    if allowed is not None:
+        conditions.append("allowed = %(allowed)s")
+        params["allowed"] = allowed
+
+    where = " AND ".join(conditions)
+    query = f"SELECT id, ts, email, name, oid, roles, api, namespace, allowed FROM audit_access_log WHERE {where} ORDER BY ts DESC LIMIT %(limit)s"  # noqa: S608
+
+    pool = get_pool()
+    with pool.connection() as conn:
+        with conn.cursor(row_factory=dict_row) as cur:
+            cur.execute(query, params)
+            rows = cur.fetchall()
+
+    for row in rows:
+        if row["ts"]:
+            row["ts"] = row["ts"].isoformat()
+
+    return {"count": len(rows), "rows": rows}

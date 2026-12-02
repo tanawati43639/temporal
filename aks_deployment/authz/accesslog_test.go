@@ -14,7 +14,7 @@ import (
 
 func newObservedAuthorizer() (*AzureAuthorizer, *observer.ObservedLogs, *time.Time) {
 	core, logs := observer.New(zap.InfoLevel)
-	a := NewAzureAuthorizer(log.NewZapLogger(zap.New(core))).(*AzureAuthorizer)
+	a := NewAzureAuthorizer(log.NewZapLogger(zap.New(core)), &UserInfoCache{}, nil).(*AzureAuthorizer)
 	now := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
 	a.now = func() time.Time { return now }
 	return a, logs, &now

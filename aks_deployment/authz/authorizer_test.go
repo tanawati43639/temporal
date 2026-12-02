@@ -53,7 +53,7 @@ func TestAzureAuthorizer(t *testing.T) {
 		{"writer cannot update namespace", &authorization.Claims{Subject: "u", Namespaces: map[string]authorization.Role{"dev": authorization.RoleWriter}}, testUpdateNamespace, "dev", authorization.DecisionDeny},
 	}
 
-	authorizer := NewAzureAuthorizer(log.NewNoopLogger())
+	authorizer := NewAzureAuthorizer(log.NewNoopLogger(), &UserInfoCache{}, nil)
 	for _, tc := range tests {
 		t.Run(tc.name, func(t *testing.T) {
 			res, err := authorizer.Authorize(context.Background(), tc.claims, &authorization.CallTarget{

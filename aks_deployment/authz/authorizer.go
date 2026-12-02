@@ -22,9 +22,11 @@ const readLogInterval = 5 * time.Minute
 // role. The default authorizer requires a system role for them, which would
 // stop a namespace-only user from loading the Temporal UI.
 type AzureAuthorizer struct {
-	delegate authorization.Authorizer
-	logger   log.Logger
-	now      func() time.Time
+	delegate      authorization.Authorizer
+	logger        log.Logger
+	now           func() time.Time
+	auditStore    *AuditStore
+	userInfoCache *UserInfoCache
 
 	mu       sync.Mutex
 	lastRead map[readKey]time.Time
@@ -34,12 +36,14 @@ type readKey struct{ user, namespace string }
 
 // NewAzureAuthorizer returns an authorizer that delegates to the default one
 // and logs what token-authenticated users access.
-func NewAzureAuthorizer(logger log.Logger) authorization.Authorizer {
+func NewAzureAuthorizer(logger log.Logger, uic *UserInfoCache, store *AuditStore) authorization.Authorizer {
 	return &AzureAuthorizer{
-		delegate: authorization.NewDefaultAuthorizer(),
-		logger:   logger,
-		now:      time.Now,
-		lastRead: make(map[readKey]time.Time),
+		delegate:      authorization.NewDefaultAuthorizer(),
+		logger:        logger,
+		now:           time.Now,
+		auditStore:    store,
+		userInfoCache: uic,
+		lastRead:      make(map[readKey]time.Time),
 	}
 }
 
@@ -61,6 +65,19 @@ func (a *AzureAuthorizer) logAccess(user string, target *authorization.CallTarge
 		tag.NewStringTag("api", target.APIName),
 		tag.NewStringTag("namespace", target.Namespace),
 		tag.NewBoolTag("allowed", allowed))
+
+	if a.auditStore != nil {
+		info, _ := a.userInfoCache.Load(user)
+		a.auditStore.Record(AuditRecord{
+			Email:     user,
+			Name:      info.Name,
+			OID:       info.OID,
+			Roles:     info.Roles,
+			API:       target.APIName,
+			Namespace: target.Namespace,
+			Allowed:   allowed,
+		})
+	}
 }
 
 func (a *AzureAuthorizer) readDue(user, namespace string) bool {

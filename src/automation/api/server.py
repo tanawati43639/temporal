@@ -18,6 +18,7 @@ from __future__ import annotations
 
 from fastapi import FastAPI, HTTPException, Query
 
+from .audit import router as audit_router
 from .client import get_client, lifespan
 from .factory import register_workflow_endpoints
 from .registry import WORKFLOWS
@@ -32,6 +33,8 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+
+app.include_router(audit_router)
 
 for _spec in WORKFLOWS:
     register_workflow_endpoints(app, _spec)
