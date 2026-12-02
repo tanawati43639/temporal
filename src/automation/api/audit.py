@@ -9,9 +9,9 @@ import os
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
 
-import psycopg
 from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from psycopg.rows import dict_row
+from psycopg_pool import ConnectionPool
 
 router = APIRouter(prefix="/api/audit", tags=["audit"])
 
@@ -22,22 +22,27 @@ _MAX_LIMIT = 1000
 
 
 def _dsn() -> str:
+    from urllib.parse import quote_plus
+
     host = os.environ.get("POSTGRES_HOST", os.environ.get("POSTGRES_SEEDS", "localhost"))
     port = os.environ.get("POSTGRES_PORT", os.environ.get("DB_PORT", "5432"))
     user = os.environ.get("POSTGRES_USER", "postgres")
     password = os.environ.get("POSTGRES_PWD", "")
     dbname = os.environ.get("POSTGRES_DBNAME", os.environ.get("DBNAME", "temporal"))
     sslmode = os.environ.get("POSTGRES_SSL_MODE", "disable")
-    return f"host={host} port={port} user={user} password={password} dbname={dbname} sslmode={sslmode}"
+    userinfo = quote_plus(user)
+    if password:
+        userinfo += f":{quote_plus(password)}"
+    return f"postgresql://{userinfo}@{host}:{port}/{quote_plus(dbname)}?sslmode={sslmode}"
 
 
-_pool: psycopg.ConnectionPool | None = None
+_pool: ConnectionPool | None = None
 
 
-def get_pool() -> psycopg.ConnectionPool:
+def get_pool() -> ConnectionPool:
     global _pool
     if _pool is None:
-        _pool = psycopg.ConnectionPool(_dsn(), min_size=1, max_size=5, open=True)
+        _pool = ConnectionPool(_dsn(), min_size=1, max_size=5, open=True)
     return _pool
 
 
