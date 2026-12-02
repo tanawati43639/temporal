@@ -119,5 +119,10 @@ func (m *AzureClaimMapper) storeUserInfo(subject string, jwtClaims map[string]an
 	if s, ok := jwtClaims["oid"].(string); ok {
 		info.OID = s
 	}
+	if f, ok := jwtClaims["auth_time"].(float64); ok {
+		info.AuthTime = int64(f)
+	} else if f, ok := jwtClaims["iat"].(float64); ok {
+		info.AuthTime = int64(f)
+	}
 	m.userInfoCache.Store(subject, info)
 }

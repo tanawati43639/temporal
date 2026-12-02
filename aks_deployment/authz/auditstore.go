@@ -15,30 +15,39 @@ import (
 const (
 	auditChannelSize = 4096
 	createTableSQL   = `CREATE TABLE IF NOT EXISTS audit_access_log (
-		id         BIGSERIAL    PRIMARY KEY,
-		ts         TIMESTAMPTZ  NOT NULL DEFAULT now(),
-		email      TEXT         NOT NULL,
-		name       TEXT,
-		oid        TEXT,
-		roles      TEXT[],
-		api        TEXT         NOT NULL,
-		namespace  TEXT,
-		allowed    BOOLEAN      NOT NULL
+		id            BIGSERIAL    PRIMARY KEY,
+		ts            TIMESTAMPTZ  NOT NULL DEFAULT now(),
+		email         TEXT         NOT NULL,
+		name          TEXT,
+		oid           TEXT,
+		roles         TEXT[],
+		api           TEXT         NOT NULL,
+		namespace     TEXT,
+		workflow_id   TEXT,
+		run_id        TEXT,
+		workflow_type TEXT,
+		allowed       BOOLEAN      NOT NULL
 	)`
+	addWorkflowIDCol    = `ALTER TABLE audit_access_log ADD COLUMN IF NOT EXISTS workflow_id TEXT`
+	addRunIDCol         = `ALTER TABLE audit_access_log ADD COLUMN IF NOT EXISTS run_id TEXT`
+	addWorkflowTypeCol  = `ALTER TABLE audit_access_log ADD COLUMN IF NOT EXISTS workflow_type TEXT`
 	createIndexTSSQL    = `CREATE INDEX IF NOT EXISTS idx_audit_ts ON audit_access_log (ts)`
 	createIndexEmailSQL = `CREATE INDEX IF NOT EXISTS idx_audit_email ON audit_access_log (email)`
-	insertSQL           = `INSERT INTO audit_access_log (email, name, oid, roles, api, namespace, allowed) VALUES ($1,$2,$3,$4,$5,$6,$7)`
+	insertSQL           = `INSERT INTO audit_access_log (email, name, oid, roles, api, namespace, workflow_id, run_id, workflow_type, allowed) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)`
 )
 
 // AuditRecord is what the authorizer sends to the store.
 type AuditRecord struct {
-	Email     string
-	Name      string
-	OID       string
-	Roles     []string
-	API       string
-	Namespace string
-	Allowed   bool
+	Email        string
+	Name         string
+	OID          string
+	Roles        []string
+	API          string
+	Namespace    string
+	WorkflowID   string
+	RunID        string
+	WorkflowType string
+	Allowed      bool
 }
 
 // AuditStore writes audit records to Postgres in the background.
@@ -67,7 +76,7 @@ func NewAuditStore(dsn string, logger log.Logger) (*AuditStore, error) {
 		db.Close()
 		return nil, fmt.Errorf("audit db ping: %w", err)
 	}
-	for _, ddl := range []string{createTableSQL, createIndexTSSQL, createIndexEmailSQL} {
+	for _, ddl := range []string{createTableSQL, addWorkflowIDCol, addRunIDCol, addWorkflowTypeCol, createIndexTSSQL, createIndexEmailSQL} {
 		if _, err := db.ExecContext(ctx, ddl); err != nil {
 			db.Close()
 			return nil, fmt.Errorf("audit schema init: %w", err)
@@ -108,7 +117,7 @@ func (s *AuditStore) writer() {
 		if len(r.Roles) > 0 {
 			rolesArr = "{" + strings.Join(r.Roles, ",") + "}"
 		}
-		if _, err := s.db.Exec(insertSQL, r.Email, r.Name, r.OID, rolesArr, r.API, r.Namespace, r.Allowed); err != nil {
+		if _, err := s.db.Exec(insertSQL, r.Email, r.Name, r.OID, rolesArr, r.API, r.Namespace, r.WorkflowID, r.RunID, r.WorkflowType, r.Allowed); err != nil {
 			s.logger.Warn("audit insert failed",
 				tag.NewStringTag("email", r.Email), tag.Error(err))
 		}

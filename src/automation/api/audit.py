@@ -20,6 +20,53 @@ _MAX_RANGE_DAYS = 30
 _DEFAULT_LIMIT = 100
 _MAX_LIMIT = 1000
 
+_ACTION_MAP: dict[str, str] = {
+    "UserLogin": "Login",
+    "StartWorkflowExecution": "Start Workflow",
+    "SignalWorkflowExecution": "Signal Workflow",
+    "SignalWithStartWorkflowExecution": "Signal+Start Workflow",
+    "TerminateWorkflowExecution": "Terminate Workflow",
+    "CancelWorkflowExecution": "Cancel Workflow",
+    "RequestCancelWorkflowExecution": "Request Cancel Workflow",
+    "ResetWorkflowExecution": "Reset Workflow",
+    "UpdateWorkflowExecution": "Update Workflow",
+    "DescribeWorkflowExecution": "View Workflow Detail",
+    "GetWorkflowExecutionHistory": "View Workflow History",
+    "GetWorkflowExecutionHistoryReverse": "View Workflow History",
+    "CountWorkflowExecutions": "Count Workflows",
+    "ListWorkflowExecutions": "List Workflows",
+    "ListOpenWorkflowExecutions": "List Open Workflows",
+    "ListClosedWorkflowExecutions": "List Closed Workflows",
+    "ListArchivedWorkflowExecutions": "List Archived Workflows",
+    "QueryWorkflow": "Query Workflow",
+    "DescribeNamespace": "View Namespace",
+    "ListNamespaces": "List Namespaces",
+    "RegisterNamespace": "Create Namespace",
+    "UpdateNamespace": "Update Namespace",
+    "GetClusterInfo": "View Cluster Info",
+    "GetSystemInfo": "View System Info",
+    "GetSearchAttributes": "View Search Attributes",
+    "CreateSchedule": "Create Schedule",
+    "UpdateSchedule": "Update Schedule",
+    "DeleteSchedule": "Delete Schedule",
+    "DescribeSchedule": "View Schedule",
+    "ListSchedules": "List Schedules",
+    "PatchSchedule": "Patch Schedule",
+    "PollWorkflowTaskQueue": "Worker: Poll Workflow Task",
+    "PollActivityTaskQueue": "Worker: Poll Activity Task",
+    "RespondWorkflowTaskCompleted": "Worker: Complete Workflow Task",
+    "RespondActivityTaskCompleted": "Worker: Complete Activity",
+    "RespondActivityTaskFailed": "Worker: Fail Activity",
+    "RecordActivityTaskHeartbeat": "Worker: Activity Heartbeat",
+    "DescribeTaskQueue": "View Task Queue",
+    "ListTaskQueuePartitions": "List Task Queue Partitions",
+}
+
+
+def _action_label(api: str) -> str:
+    method = api.rsplit("/", 1)[-1] if "/" in api else api
+    return _ACTION_MAP.get(method, method)
+
 
 def _dsn() -> str:
     from urllib.parse import quote_plus
@@ -88,7 +135,7 @@ async def list_access_log(
         params["allowed"] = allowed
 
     where = " AND ".join(conditions)
-    query = f"SELECT id, ts, email, name, oid, roles, api, namespace, allowed FROM audit_access_log WHERE {where} ORDER BY ts DESC LIMIT %(limit)s"  # noqa: S608
+    query = f"SELECT id, ts, email, name, oid, roles, api, namespace, workflow_id, run_id, workflow_type, allowed FROM audit_access_log WHERE {where} ORDER BY ts DESC LIMIT %(limit)s"  # noqa: S608
 
     pool = get_pool()
     with pool.connection() as conn:
@@ -99,5 +146,6 @@ async def list_access_log(
     for row in rows:
         if row["ts"]:
             row["ts"] = row["ts"].isoformat()
+        row["action"] = _action_label(row.get("api", ""))
 
     return {"count": len(rows), "rows": rows}

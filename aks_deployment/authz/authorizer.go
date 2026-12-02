@@ -28,8 +28,9 @@ type AzureAuthorizer struct {
 	auditStore    *AuditStore
 	userInfoCache *UserInfoCache
 
-	mu       sync.Mutex
-	lastRead map[readKey]time.Time
+	mu           sync.Mutex
+	lastRead     map[readKey]time.Time
+	lastAuthTime map[string]int64
 }
 
 type readKey struct{ user, namespace string }
@@ -44,6 +45,7 @@ func NewAzureAuthorizer(logger log.Logger, uic *UserInfoCache, store *AuditStore
 		auditStore:    store,
 		userInfoCache: uic,
 		lastRead:      make(map[readKey]time.Time),
+		lastAuthTime:  make(map[string]int64),
 	}
 }
 
@@ -56,26 +58,64 @@ func (a *AzureAuthorizer) Authorize(ctx context.Context, claims *authorization.C
 }
 
 // logAccess records every write and denial, and allowed reads once per interval.
+// It also detects interactive logins by tracking the JWT auth_time claim.
 func (a *AzureAuthorizer) logAccess(user string, target *authorization.CallTarget, allowed bool) {
+	a.checkLogin(user)
 	if allowed && api.GetMethodMetadata(target.APIName).Access == api.AccessReadOnly && !a.readDue(user, target.Namespace) {
 		return
 	}
+	detail := extractRequestDetail(target.Request)
 	a.logger.Info("api access",
 		tag.NewStringTag("user", user),
 		tag.NewStringTag("api", target.APIName),
 		tag.NewStringTag("namespace", target.Namespace),
+		tag.NewStringTag("workflow_id", detail.WorkflowID),
+		tag.NewStringTag("run_id", detail.RunID),
+		tag.NewStringTag("workflow_type", detail.WorkflowType),
 		tag.NewBoolTag("allowed", allowed))
 
 	if a.auditStore != nil {
 		info, _ := a.userInfoCache.Load(user)
 		a.auditStore.Record(AuditRecord{
-			Email:     user,
-			Name:      info.Name,
-			OID:       info.OID,
-			Roles:     info.Roles,
-			API:       target.APIName,
-			Namespace: target.Namespace,
-			Allowed:   allowed,
+			Email:        user,
+			Name:         info.Name,
+			OID:          info.OID,
+			Roles:        info.Roles,
+			API:          target.APIName,
+			Namespace:    target.Namespace,
+			WorkflowID:   detail.WorkflowID,
+			RunID:        detail.RunID,
+			WorkflowType: detail.WorkflowType,
+			Allowed:      allowed,
+		})
+	}
+}
+
+// checkLogin detects interactive logins by comparing the JWT auth_time with
+// the last value seen for this user. A change means the user re-authenticated.
+func (a *AzureAuthorizer) checkLogin(user string) {
+	info, ok := a.userInfoCache.Load(user)
+	if !ok || info.AuthTime == 0 {
+		return
+	}
+	a.mu.Lock()
+	prev, seen := a.lastAuthTime[user]
+	a.lastAuthTime[user] = info.AuthTime
+	a.mu.Unlock()
+	if seen && prev == info.AuthTime {
+		return
+	}
+	a.logger.Info("user login",
+		tag.NewStringTag("user", user),
+		tag.NewInt64("auth_time", info.AuthTime))
+	if a.auditStore != nil {
+		a.auditStore.Record(AuditRecord{
+			Email:   user,
+			Name:    info.Name,
+			OID:     info.OID,
+			Roles:   info.Roles,
+			API:     "UserLogin",
+			Allowed: true,
 		})
 	}
 }
@@ -100,6 +140,48 @@ func (a *AzureAuthorizer) decide(ctx context.Context, claims *authorization.Clai
 		}, nil
 	}
 	return a.delegate.Authorize(ctx, claims, target)
+}
+
+type workflowIDer interface {
+	GetWorkflowId() string
+}
+
+type workflowExecutioner interface {
+	GetWorkflowExecution() *commonpb.WorkflowExecution
+}
+
+type workflowTyper interface {
+	GetWorkflowType() *commonpb.WorkflowType
+}
+
+type requestDetail struct {
+	WorkflowID   string
+	RunID        string
+	WorkflowType string
+}
+
+func extractRequestDetail(req any) requestDetail {
+	if req == nil {
+		return requestDetail{}
+	}
+	var d requestDetail
+	if w, ok := req.(workflowExecutioner); ok {
+		if we := w.GetWorkflowExecution(); we != nil {
+			d.WorkflowID = we.GetWorkflowId()
+			d.RunID = we.GetRunId()
+		}
+	}
+	if d.WorkflowID == "" {
+		if w, ok := req.(workflowIDer); ok {
+			d.WorkflowID = w.GetWorkflowId()
+		}
+	}
+	if w, ok := req.(workflowTyper); ok {
+		if wt := w.GetWorkflowType(); wt != nil {
+			d.WorkflowType = wt.GetName()
+		}
+	}
+	return d
 }
 
 func hasAnyNamespaceRole(claims *authorization.Claims) bool {

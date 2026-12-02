@@ -18,7 +18,7 @@
 server:
   image:
     repository: temporal-authz-local
-    tag: v3
+    tag: v7
     pullPolicy: IfNotPresent
 
   resources:

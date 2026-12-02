@@ -33,6 +33,9 @@ async def get_client(namespace: str | None = None) -> Client:
 @asynccontextmanager
 async def lifespan(_app):
     """FastAPI lifespan: pre-connect the default namespace, clean up on shutdown."""
-    await get_client()
+    try:
+        await get_client()
+    except Exception:
+        logger.warning("Temporal not reachable — workflow endpoints will fail, audit endpoints still work")
     yield
     _clients.clear()

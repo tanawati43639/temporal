@@ -5,10 +5,11 @@ import "sync"
 // UserInfo holds identity fields extracted from the JWT that the authorizer
 // needs for audit logging but authorization.Claims does not carry.
 type UserInfo struct {
-	Email string
-	Name  string
-	OID   string
-	Roles []string
+	Email    string
+	Name     string
+	OID      string
+	Roles    []string
+	AuthTime int64
 }
 
 // UserInfoCache is a thread-safe lookup from Subject (the Claims key) to the
