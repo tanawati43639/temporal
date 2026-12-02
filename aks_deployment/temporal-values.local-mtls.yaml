@@ -17,8 +17,8 @@
 
 server:
   image:
-    repository: localhost:5050/temporal-authz-local
-    tag: v1
+    repository: temporal-authz-local
+    tag: v2
     pullPolicy: IfNotPresent
 
   resources:

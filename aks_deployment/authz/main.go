@@ -39,7 +39,7 @@ func newServer(logger log.Logger) (temporal.Server, error) {
 		temporal.WithClaimMapper(func(c *config.Config) authorization.ClaimMapper {
 			return NewAzureClaimMapper(c, logger)
 		}),
-		temporal.WithAuthorizer(NewAzureAuthorizer()),
+		temporal.WithAuthorizer(NewAzureAuthorizer(logger)),
 		temporal.InterruptOn(temporal.InterruptCh()),
 	)
 }
