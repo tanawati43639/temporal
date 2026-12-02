@@ -1,0 +1,651 @@
+{
+    "count": 38,
+    "rows": [
+        {
+            "id": 38,
+            "ts": "2026-12-02T07:48:43.047102+00:00",
+            "email": "qa-user@ttriyoteeoutlook.onmicrosoft.com",
+            "name": "QA User",
+            "oid": "6f9e103b-b105-46b4-84d8-e26d11a51de6",
+            "roles": [
+                "uat:reader"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/CountWorkflowExecutions",
+            "namespace": "uat",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "Count Workflows"
+        },
+        {
+            "id": 37,
+            "ts": "2026-12-02T07:47:39.359604+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/CountWorkflowExecutions",
+            "namespace": "dev",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "Count Workflows"
+        },
+        {
+            "id": 36,
+            "ts": "2026-12-02T07:45:03.191311+00:00",
+            "email": "qa-user@ttriyoteeoutlook.onmicrosoft.com",
+            "name": "QA User",
+            "oid": "6f9e103b-b105-46b4-84d8-e26d11a51de6",
+            "roles": [
+                "uat:reader"
+            ],
+            "api": "UserLogin",
+            "namespace": "",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "Login"
+        },
+        {
+            "id": 35,
+            "ts": "2026-12-02T07:43:15.491426+00:00",
+            "email": "qa-user@ttriyoteeoutlook.onmicrosoft.com",
+            "name": "QA User",
+            "oid": "6f9e103b-b105-46b4-84d8-e26d11a51de6",
+            "roles": [
+                "uat:reader"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/ListNamespaces",
+            "namespace": "",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "List Namespaces"
+        },
+        {
+            "id": 34,
+            "ts": "2026-12-02T07:43:15.486035+00:00",
+            "email": "qa-user@ttriyoteeoutlook.onmicrosoft.com",
+            "name": "QA User",
+            "oid": "6f9e103b-b105-46b4-84d8-e26d11a51de6",
+            "roles": [
+                "uat:reader"
+            ],
+            "api": "UserLogin",
+            "namespace": "",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "Login"
+        },
+        {
+            "id": 33,
+            "ts": "2026-12-02T07:43:09.412742+00:00",
+            "email": "qa-user@ttriyoteeoutlook.onmicrosoft.com",
+            "name": "QA User",
+            "oid": "6f9e103b-b105-46b4-84d8-e26d11a51de6",
+            "roles": [
+                "uat:reader"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/CountWorkflowExecutions",
+            "namespace": "uat",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "Count Workflows"
+        },
+        {
+            "id": 32,
+            "ts": "2026-12-02T07:43:09.404844+00:00",
+            "email": "qa-user@ttriyoteeoutlook.onmicrosoft.com",
+            "name": "QA User",
+            "oid": "6f9e103b-b105-46b4-84d8-e26d11a51de6",
+            "roles": [
+                "uat:reader"
+            ],
+            "api": "UserLogin",
+            "namespace": "",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "Login"
+        },
+        {
+            "id": 31,
+            "ts": "2026-12-02T07:42:14.699520+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/GetClusterInfo",
+            "namespace": "",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "View Cluster Info"
+        },
+        {
+            "id": 30,
+            "ts": "2026-12-02T07:42:14.696101+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "UserLogin",
+            "namespace": "",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "Login"
+        },
+        {
+            "id": 29,
+            "ts": "2026-12-02T07:41:36.692946+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/CountWorkflowExecutions",
+            "namespace": "dev",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "Count Workflows"
+        },
+        {
+            "id": 28,
+            "ts": "2026-12-02T07:41:36.387395+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "UserLogin",
+            "namespace": "",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "Login"
+        },
+        {
+            "id": 27,
+            "ts": "2026-12-02T07:37:51.751374+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/GetClusterInfo",
+            "namespace": "",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "View Cluster Info"
+        },
+        {
+            "id": 26,
+            "ts": "2026-12-02T07:36:41.321508+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/GetWorkflowExecutionHistory",
+            "namespace": "dev",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "View Workflow History"
+        },
+        {
+            "id": 25,
+            "ts": "2026-12-02T07:36:09.642932+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/GetWorkflowExecutionHistory",
+            "namespace": "dev",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "View Workflow History"
+        },
+        {
+            "id": 24,
+            "ts": "2026-12-02T07:31:17.446614+00:00",
+            "email": "qa-user@ttriyoteeoutlook.onmicrosoft.com",
+            "name": "QA User",
+            "oid": "6f9e103b-b105-46b4-84d8-e26d11a51de6",
+            "roles": [
+                "uat:reader"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/CountWorkflowExecutions",
+            "namespace": "uat",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "Count Workflows"
+        },
+        {
+            "id": 23,
+            "ts": "2026-12-02T07:31:08.002474+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/GetWorkflowExecutionHistory",
+            "namespace": "dev",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "View Workflow History"
+        },
+        {
+            "id": 22,
+            "ts": "2026-12-02T07:27:41.915630+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/RequestCancelWorkflowExecution",
+            "namespace": "dev",
+            "workflow_id": "continued-cf762f68",
+            "run_id": "01a235a6-9d99-7246-a8ea-f70af11a2f23",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "Request Cancel Workflow"
+        },
+        {
+            "id": 21,
+            "ts": "2026-12-02T07:27:36.751564+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/RequestCancelWorkflowExecution",
+            "namespace": "dev",
+            "workflow_id": "test-audit-v5",
+            "run_id": "01a235a0-6564-71d3-9292-2135a0160f0d",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "Request Cancel Workflow"
+        },
+        {
+            "id": 20,
+            "ts": "2026-12-02T07:26:06.222278+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/ListWorkflowExecutions",
+            "namespace": "dev",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "List Workflows"
+        },
+        {
+            "id": 19,
+            "ts": "2026-12-02T07:26:05.858469+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/ListNamespaces",
+            "namespace": "",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "List Namespaces"
+        },
+        {
+            "id": 18,
+            "ts": "2026-12-02T07:25:53.284371+00:00",
+            "email": "qa-user@ttriyoteeoutlook.onmicrosoft.com",
+            "name": "QA User",
+            "oid": "6f9e103b-b105-46b4-84d8-e26d11a51de6",
+            "roles": [
+                "uat:reader"
+            ],
+            "api": "/temporal.api.operatorservice.v1.OperatorService/ListSearchAttributes",
+            "namespace": "uat",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "ListSearchAttributes"
+        },
+        {
+            "id": 17,
+            "ts": "2026-12-02T07:25:53.163989+00:00",
+            "email": "qa-user@ttriyoteeoutlook.onmicrosoft.com",
+            "name": "QA User",
+            "oid": "6f9e103b-b105-46b4-84d8-e26d11a51de6",
+            "roles": [
+                "uat:reader"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/ListNamespaces",
+            "namespace": "",
+            "workflow_id": "",
+            "run_id": "",
+            "workflow_type": "",
+            "allowed": true,
+            "action": "List Namespaces"
+        },
+        {
+            "id": 16,
+            "ts": "2026-12-02T07:09:15.662450+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/ListWorkflowExecutions",
+            "namespace": "dev",
+            "workflow_id": "",
+            "run_id": null,
+            "workflow_type": null,
+            "allowed": true,
+            "action": "List Workflows"
+        },
+        {
+            "id": 15,
+            "ts": "2026-12-02T07:09:15.108306+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/ListNamespaces",
+            "namespace": "",
+            "workflow_id": "",
+            "run_id": null,
+            "workflow_type": null,
+            "allowed": true,
+            "action": "List Namespaces"
+        },
+        {
+            "id": 14,
+            "ts": "2026-12-02T07:07:37.308179+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/CountWorkflowExecutions",
+            "namespace": "dev",
+            "workflow_id": null,
+            "run_id": null,
+            "workflow_type": null,
+            "allowed": true,
+            "action": "Count Workflows"
+        },
+        {
+            "id": 13,
+            "ts": "2026-12-02T07:02:09.127378+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/SignalWorkflowExecution",
+            "namespace": "dev",
+            "workflow_id": null,
+            "run_id": null,
+            "workflow_type": null,
+            "allowed": true,
+            "action": "Signal Workflow"
+        },
+        {
+            "id": 12,
+            "ts": "2026-12-02T07:01:46.337808+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/RequestCancelWorkflowExecution",
+            "namespace": "dev",
+            "workflow_id": null,
+            "run_id": null,
+            "workflow_type": null,
+            "allowed": true,
+            "action": "Request Cancel Workflow"
+        },
+        {
+            "id": 11,
+            "ts": "2026-12-02T07:00:54.690248+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/ListWorkflowExecutions",
+            "namespace": "dev",
+            "workflow_id": null,
+            "run_id": null,
+            "workflow_type": null,
+            "allowed": true,
+            "action": "List Workflows"
+        },
+        {
+            "id": 10,
+            "ts": "2026-12-02T07:00:54.568061+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/GetClusterInfo",
+            "namespace": "",
+            "workflow_id": null,
+            "run_id": null,
+            "workflow_type": null,
+            "allowed": true,
+            "action": "View Cluster Info"
+        },
+        {
+            "id": 9,
+            "ts": "2026-12-02T04:41:22.015094+00:00",
+            "email": "qa-user@ttriyoteeoutlook.onmicrosoft.com",
+            "name": "QA User",
+            "oid": "6f9e103b-b105-46b4-84d8-e26d11a51de6",
+            "roles": [
+                "uat:reader"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/ListWorkflowExecutions",
+            "namespace": "uat",
+            "workflow_id": null,
+            "run_id": null,
+            "workflow_type": null,
+            "allowed": true,
+            "action": "List Workflows"
+        },
+        {
+            "id": 8,
+            "ts": "2026-12-02T04:41:20.197920+00:00",
+            "email": "qa-user@ttriyoteeoutlook.onmicrosoft.com",
+            "name": "QA User",
+            "oid": "6f9e103b-b105-46b4-84d8-e26d11a51de6",
+            "roles": [
+                "uat:reader"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/ListWorkflowExecutions",
+            "namespace": "dev",
+            "workflow_id": null,
+            "run_id": null,
+            "workflow_type": null,
+            "allowed": false,
+            "action": "List Workflows"
+        },
+        {
+            "id": 7,
+            "ts": "2026-12-02T04:41:17.796184+00:00",
+            "email": "qa-user@ttriyoteeoutlook.onmicrosoft.com",
+            "name": "QA User",
+            "oid": "6f9e103b-b105-46b4-84d8-e26d11a51de6",
+            "roles": [
+                "uat:reader"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/ListWorkflowExecutions",
+            "namespace": "prod",
+            "workflow_id": null,
+            "run_id": null,
+            "workflow_type": null,
+            "allowed": false,
+            "action": "List Workflows"
+        },
+        {
+            "id": 6,
+            "ts": "2026-12-02T04:41:15.523197+00:00",
+            "email": "qa-user@ttriyoteeoutlook.onmicrosoft.com",
+            "name": "QA User",
+            "oid": "6f9e103b-b105-46b4-84d8-e26d11a51de6",
+            "roles": [
+                "uat:reader"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/ListWorkflowExecutions",
+            "namespace": "default",
+            "workflow_id": null,
+            "run_id": null,
+            "workflow_type": null,
+            "allowed": false,
+            "action": "List Workflows"
+        },
+        {
+            "id": 5,
+            "ts": "2026-12-02T04:41:12.884986+00:00",
+            "email": "qa-user@ttriyoteeoutlook.onmicrosoft.com",
+            "name": "QA User",
+            "oid": "6f9e103b-b105-46b4-84d8-e26d11a51de6",
+            "roles": [
+                "uat:reader"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/ListWorkflowExecutions",
+            "namespace": "default",
+            "workflow_id": null,
+            "run_id": null,
+            "workflow_type": null,
+            "allowed": false,
+            "action": "List Workflows"
+        },
+        {
+            "id": 4,
+            "ts": "2026-12-02T04:41:12.794800+00:00",
+            "email": "qa-user@ttriyoteeoutlook.onmicrosoft.com",
+            "name": "QA User",
+            "oid": "6f9e103b-b105-46b4-84d8-e26d11a51de6",
+            "roles": [
+                "uat:reader"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/ListNamespaces",
+            "namespace": "",
+            "workflow_id": null,
+            "run_id": null,
+            "workflow_type": null,
+            "allowed": true,
+            "action": "List Namespaces"
+        },
+        {
+            "id": 3,
+            "ts": "2026-12-02T04:28:58.625182+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/GetClusterInfo",
+            "namespace": "",
+            "workflow_id": null,
+            "run_id": null,
+            "workflow_type": null,
+            "allowed": true,
+            "action": "View Cluster Info"
+        },
+        {
+            "id": 2,
+            "ts": "2026-12-02T04:28:43.431300+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/CountWorkflowExecutions",
+            "namespace": "dev",
+            "workflow_id": null,
+            "run_id": null,
+            "workflow_type": null,
+            "allowed": true,
+            "action": "Count Workflows"
+        },
+        {
+            "id": 1,
+            "ts": "2026-12-02T04:23:42.893755+00:00",
+            "email": "ttriyotee@outlook.com",
+            "name": "tanawat traiyotee",
+            "oid": "cfd7ef68-71fc-49bc-8792-3a66a3ccbf59",
+            "roles": [
+                "system:admin"
+            ],
+            "api": "/temporal.api.workflowservice.v1.WorkflowService/CountWorkflowExecutions",
+            "namespace": "dev",
+            "workflow_id": null,
+            "run_id": null,
+            "workflow_type": null,
+            "allowed": true,
+            "action": "Count Workflows"
+        }
+    ]
+}
